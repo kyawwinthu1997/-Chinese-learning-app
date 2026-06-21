@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="my">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <meta name="theme-color" content="#c8102e" />
+    <meta name="description" content="တရုတ်စာ လေ့လာရန် app" />
+
+    <!-- PWA -->
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="学中文" />
+    <meta name="mobile-web-app-capable" content="yes" />
+
+    <title>学中文 - တရုတ်စာလေ့လာ</title>
+  </head>
+  <body>
+    <noscript>JavaScript လိုအပ်ပါသည်။</noscript>
+    <div id="root"></div>
+
+    <script>
+      // Register Service Worker
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker
+            .register("/sw.js")
+            .then((reg) => console.log("SW registered:", reg.scope))
+            .catch((err) => console.log("SW error:", err));
+        });
+      }
+    </script>
+  </body>
+</html>
